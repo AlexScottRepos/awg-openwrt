@@ -196,8 +196,11 @@ jobs:
           echo "Built packages:"
           ls -la awgrelease/
 
-      - name: Release
-        uses: softprops/action-gh-release@v1
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
         with:
-          files: awgrelease/*.?pk
-          tag_name: v${{ matrix.build_env.tag }}
+          name: awg-v${{ matrix.build_env.tag }}-${{ matrix.build_env.pkgarch }}-${{ matrix.build_env.target }}-${{ matrix.build_env.subtarget }}
+          path: awgrelease/*.?pk
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0

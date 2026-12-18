@@ -73,10 +73,15 @@ jobs:
     runs-on: ubuntu-latest
     needs: generate-config
     strategy:
-      matrix:
-        build_env: ${{ fromJson(needs.generate-config.outputs.job-config) }}
       fail-fast: false
-
+      matrix:
+        build_env:
+          - tag: "25.12-SNAPSHOT"
+            pkgarch: "aarch64_cortex-a53"
+            target: "mediatek"
+            subtarget: "filogic"
+            vermagic: "d8fec27422a1f85c9ef6749beff86102-r1"
+ 
     steps:
       - name: Checkout AWG source code
         uses: actions/checkout@v4
